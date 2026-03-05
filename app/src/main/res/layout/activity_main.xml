@@ -1,27 +1,42 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="16dp"
-    tools:context=".MainActivity">
+    android:padding="16dp">
 
     <EditText
-        android:id="@+id/editText"
+        android:id="@+id/editTextInput"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="16dp"
-        android:hint="Введите текст"
+        android:background="@android:drawable/editbox_background"
+        android:hint="Введите текст или номер телефона"
+        android:inputType="textMultiLine"
+        android:minLines="3"
         android:padding="12dp" />
 
     <Button
-        android:id="@+id/buttonOpen"
-        android:layout_width="wrap_content"
+        android:id="@+id/btnOpenSecond"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="8dp"
+        android:text="Открыть вторую Activity"
+        android:padding="12dp" />
+
+    <Button
+        android:id="@+id/btnCall"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
         android:padding="12dp"
-        android:text="Открыть вторую Activity" />
+        android:text="Позвонить другу" />
+
+    <Button
+        android:id="@+id/btnShare"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="12dp"
+        android:text="Поделиться текстом" />
 
 </LinearLayout>
