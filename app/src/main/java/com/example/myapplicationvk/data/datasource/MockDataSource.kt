@@ -1,30 +1,20 @@
-package com.example.myapplicationvk.models
+package com.example.myapplicationvk.data.datasource
 
-data class AppModel(
-    val id: Int,
-    val name: String,
-    val description: String,
-    val iconRes: Int,      // ID ресурса иконки
-    val rating: Double,
-    val downloads: String,
-    val size: String,
-    val category: String
-)
+import com.example.myapplicationvk.data.dto.AppDto
 
-// Хардкодим данные
-object MockData {
-    val appList = listOf(
-        AppModel(
+object MockDataSource {
+    val appListDto = listOf(
+        AppDto(
             id = 1,
             name = "Telegram",
             description = "Быстрый и безопасный мессенджер с множеством функций",
-            iconRes = android.R.drawable.ic_dialog_email, // Временно используем системные иконки
+            iconRes = android.R.drawable.ic_dialog_email,
             rating = 4.8,
             downloads = "1 млрд+",
             size = "85 MB",
             category = "Социальные сети"
         ),
-        AppModel(
+        AppDto(
             id = 2,
             name = "Spotify",
             description = "Миллионы треков и подкастов. Слушайте бесплатно",
@@ -34,7 +24,7 @@ object MockData {
             size = "120 MB",
             category = "Музыка"
         ),
-        AppModel(
+        AppDto(
             id = 3,
             name = "Google Maps",
             description = "Навигация, пробки и общественный транспорт",
@@ -44,7 +34,7 @@ object MockData {
             size = "95 MB",
             category = "Навигация"
         ),
-        AppModel(
+        AppDto(
             id = 4,
             name = "YouTube",
             description = "Смотрите видео, каналы и новости",
@@ -54,7 +44,7 @@ object MockData {
             size = "110 MB",
             category = "Видео"
         ),
-        AppModel(
+        AppDto(
             id = 5,
             name = "Instagram",
             description = "Фото и видео с друзьями",

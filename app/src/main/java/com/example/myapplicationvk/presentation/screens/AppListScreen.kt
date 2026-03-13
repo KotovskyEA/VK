@@ -1,4 +1,4 @@
-package com.example.myapplicationvk.screens
+package com.example.myapplicationvk.presentation.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -43,14 +43,15 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.myapplicationvk.models.AppModel
-import com.example.myapplicationvk.viewmodels.AppListViewModel
+import com.example.myapplicationvk.domain.model.App
+import com.example.myapplicationvk.presentation.viewmodels.AppListViewModel
+import com.example.myapplicationvk.presentation.viewmodels.AppListViewModelFactory
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AppListScreen(
     onAppClick: (Int) -> Unit,
-    viewModel: AppListViewModel = viewModel() // Получаем ViewModel
+    viewModel: AppListViewModel = viewModel(factory = AppListViewModelFactory())
 ) {
     val apps by viewModel.apps
     val isLoading by viewModel.isLoading
@@ -59,11 +60,10 @@ fun AppListScreen(
 
     val snackbarHostState = remember { SnackbarHostState() }
 
-    // Показываем Snackbar когда нужно
     LaunchedEffect(showSnackbar) {
         if (showSnackbar) {
             snackbarHostState.showSnackbar(snackbarMessage)
-            viewModel.onSnackbarShown() // Сбрасываем флаг после показа
+            viewModel.onSnackbarShown()
         }
     }
 
@@ -99,7 +99,6 @@ fun AppListScreen(
                 .padding(paddingValues)
         ) {
             if (isLoading && apps.isEmpty()) {
-                // Показываем загрузку только при первой загрузке
                 CircularProgressIndicator(
                     modifier = Modifier.align(Alignment.Center)
                 )
@@ -125,7 +124,7 @@ fun AppListScreen(
 
 @Composable
 fun AppListItem(
-    app: AppModel,
+    app: App,
     onClick: () -> Unit
 ) {
     Card(
@@ -142,7 +141,6 @@ fun AppListItem(
                 .padding(16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            // Иконка приложения
             Box(
                 modifier = Modifier
                     .size(60.dp)
@@ -160,7 +158,6 @@ fun AppListItem(
 
             Spacer(modifier = Modifier.width(16.dp))
 
-            // Информация о приложении
             Column(
                 modifier = Modifier.weight(1f)
             ) {
@@ -195,7 +192,6 @@ fun AppListItem(
                 }
             }
 
-            // Размер приложения
             Text(
                 text = app.size,
                 fontSize = 14.sp,

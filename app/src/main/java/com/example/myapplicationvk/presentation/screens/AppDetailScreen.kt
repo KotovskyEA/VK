@@ -1,4 +1,4 @@
-package com.example.myapplicationvk.screens
+package com.example.myapplicationvk.presentation.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -40,19 +40,20 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.myapplicationvk.viewmodels.AppListViewModel
+import com.example.myapplicationvk.domain.model.App
+import com.example.myapplicationvk.presentation.viewmodels.AppListViewModel
+import com.example.myapplicationvk.presentation.viewmodels.AppListViewModelFactory
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AppDetailScreen(
     appId: Int,
     onBackClick: () -> Unit,
-    viewModel: AppListViewModel = viewModel() // Получаем ту же ViewModel
+    viewModel: AppListViewModel = viewModel(factory = AppListViewModelFactory())
 ) {
     val apps by viewModel.apps
     val isLoading by viewModel.isLoading
 
-    // Находим приложение по ID
     val app = apps.find { it.id == appId }
 
     Scaffold(
@@ -92,14 +93,13 @@ fun AppDetailScreen(
 }
 
 @Composable
-fun DetailContent(app: com.example.myapplicationvk.models.AppModel) {
+fun DetailContent(app: App) {
     Column(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
             .background(Color.White)
     ) {
-        // Шапка с иконкой
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -123,7 +123,6 @@ fun DetailContent(app: com.example.myapplicationvk.models.AppModel) {
             }
         }
 
-        // Информация о приложении
         Column(
             modifier = Modifier.padding(20.dp)
         ) {
@@ -141,7 +140,6 @@ fun DetailContent(app: com.example.myapplicationvk.models.AppModel) {
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            // Рейтинг и загрузки
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(16.dp)
@@ -153,7 +151,6 @@ fun DetailContent(app: com.example.myapplicationvk.models.AppModel) {
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            // Описание
             Text(
                 text = "Описание",
                 fontSize = 20.sp,
@@ -171,7 +168,6 @@ fun DetailContent(app: com.example.myapplicationvk.models.AppModel) {
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            // Кнопка установки
             Button(
                 onClick = { /* Действие установки */ },
                 modifier = Modifier.fillMaxWidth(),

@@ -1,4 +1,4 @@
-package com.example.applist.navigation
+package com.example.myapplicationvk.presentation.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.navigation.NavType
@@ -6,8 +6,8 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import com.example.myapplicationvk.screens.AppDetailScreen
-import com.example.myapplicationvk.screens.AppListScreen
+import com.example.myapplicationvk.presentation.screens.AppDetailScreen
+import com.example.myapplicationvk.presentation.screens.AppListScreen
 
 sealed class Screen(val route: String) {
     object AppList : Screen("app_list")
