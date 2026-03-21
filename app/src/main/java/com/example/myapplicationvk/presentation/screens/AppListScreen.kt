@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -42,16 +41,15 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.hilt.navigation.compose.hiltViewModel
 import com.example.myapplicationvk.domain.model.App
 import com.example.myapplicationvk.presentation.viewmodels.AppListViewModel
-import com.example.myapplicationvk.presentation.viewmodels.AppListViewModelFactory
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AppListScreen(
     onAppClick: (Int) -> Unit,
-    viewModel: AppListViewModel = viewModel(factory = AppListViewModelFactory())
+    viewModel: AppListViewModel = hiltViewModel()
 ) {
     val apps by viewModel.apps
     val isLoading by viewModel.isLoading

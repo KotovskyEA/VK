@@ -39,17 +39,15 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.myapplicationvk.domain.model.App
 import com.example.myapplicationvk.presentation.viewmodels.AppListViewModel
-import com.example.myapplicationvk.presentation.viewmodels.AppListViewModelFactory
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AppDetailScreen(
     appId: Int,
     onBackClick: () -> Unit,
-    viewModel: AppListViewModel = viewModel(factory = AppListViewModelFactory())
+    viewModel: AppListViewModel = hiltViewModel()
 ) {
     val apps by viewModel.apps
     val isLoading by viewModel.isLoading

@@ -1,28 +1,32 @@
 package com.example.myapplicationvk.presentation.viewmodels
 
-import androidx.compose.runtime.State
-import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.myapplicationvk.domain.model.App
 import com.example.myapplicationvk.domain.repository.AppRepository
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-class AppListViewModel(
+@HiltViewModel
+class AppListViewModel @Inject constructor(
     private val repository: AppRepository
 ) : ViewModel() {
 
-    private val _apps = mutableStateOf<List<App>>(emptyList())
-    val apps: State<List<App>> = _apps
+    private val _apps = MutableStateFlow<List<App>>(emptyList())
+    val apps: StateFlow<List<App>> = _apps.asStateFlow()
 
-    private val _isLoading = mutableStateOf(false)
-    val isLoading: State<Boolean> = _isLoading
+    private val _isLoading = MutableStateFlow(false)
+    val isLoading: StateFlow<Boolean> = _isLoading.asStateFlow()
 
-    private val _showSnackbar = mutableStateOf(false)
-    val showSnackbar: State<Boolean> = _showSnackbar
+    private val _showSnackbar = MutableStateFlow(false)
+    val showSnackbar: StateFlow<Boolean> = _showSnackbar.asStateFlow()
 
-    private val _snackbarMessage = mutableStateOf("")
-    val snackbarMessage: State<String> = _snackbarMessage
+    private val _snackbarMessage = MutableStateFlow("")
+    val snackbarMessage: StateFlow<String> = _snackbarMessage.asStateFlow()
 
     init {
         loadApps()
@@ -46,6 +50,5 @@ class AppListViewModel(
         _snackbarMessage.value = ""
     }
 
-    // Получение приложения по ID (может использовать уже загруженный список)
     fun getAppById(id: Int): App? = _apps.value.find { it.id == id }
 }
